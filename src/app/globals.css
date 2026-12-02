@@ -1,26 +1,146 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0b0e13;
+  --card: #f6f8fa;
+  --card-foreground: #0b0e13;
+  --popover: #ffffff;
+  --popover-foreground: #0b0e13;
+  --primary: #1a78a5;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f6;
+  --secondary-foreground: #0b0e13;
+  --muted: #eef2f6;
+  --muted-foreground: #5b6672;
+  --accent: #eef2f6;
+  --accent-foreground: #0b0e13;
+  --destructive: #dc2626;
+  --border: #dde3ea;
+  --input: #dde3ea;
+  --ring: #1a78a5;
+  --body: #3d4752;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b0e13;
+  --foreground: #ffffff;
+  --card: #11151b;
+  --card-foreground: #ffffff;
+  --popover: #11151b;
+  --popover-foreground: #ffffff;
+  --primary: #2fa4d8;
+  --primary-foreground: #ffffff;
+  --secondary: #171c24;
+  --secondary-foreground: #ffffff;
+  --muted: #171c24;
+  --muted-foreground: #8a94a0;
+  --accent: #171c24;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #252c36;
+  --input: #252c36;
+  --ring: #2fa4d8;
+  --body: #b9c1cb;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-body: var(--body);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-foreground;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: #fff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Thulo screen (24, 27, 32 inch, 4K board) ma pura site aafai thulo hune */
+html {
+  font-size: 100%;
+}
+@media (min-width: 1920px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 2560px) {
+  html {
+    font-size: 137.5%;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    font-size: 162.5%;
+  }
+}
+@media (min-width: 3840px) {
+  html {
+    font-size: 200%;
+  }
+}
+
+/* Blog post ko text (Phase 7 ma use huncha) */
+.prose {
+  --tw-prose-body: var(--body);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--body);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--primary);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--primary);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-bg: var(--card);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
 }
