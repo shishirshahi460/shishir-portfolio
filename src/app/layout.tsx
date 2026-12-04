@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/theme-provider";
+import { Toaster } from "@/components/layout/toaster";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -27,17 +28,22 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   alternates: { canonical: "/" },
+  manifest: "/manifest.webmanifest",
+  icons: { apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "Shishir", statusBarStyle: "black-translucent" },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.title}`,
     description: siteConfig.description,
     url: siteConfig.url,
+    images: [{ url: "/og-image.jpg" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} | ${siteConfig.title}`,
     description: siteConfig.description,
+    images: ["/og-image.jpg"],
   },
   verification: { google: siteConfig.googleVerification },
 };
@@ -62,7 +68,10 @@ export default function RootLayout({
       className={`${inter.variable} ${montserrat.variable}`}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          {children}
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   );

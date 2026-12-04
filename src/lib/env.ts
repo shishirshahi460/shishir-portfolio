@@ -1,10 +1,10 @@
-﻿import "server-only";
+import "server-only";
 import { z } from "zod";
 
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 
-  // Database (Phase 3)
+  // Database
   MONGODB_URI: z.string().min(1).optional(),
 
   // Admin auth (Phase 6)
@@ -17,11 +17,12 @@ const schema = z.object({
   CLOUDINARY_API_KEY: z.string().min(1).optional(),
   CLOUDINARY_API_SECRET: z.string().min(1).optional(),
 
-  // Email (Phase 5)
+  // Email
   RESEND_API_KEY: z.string().min(1).optional(),
   CONTACT_TO_EMAIL: z.string().email().optional(),
+  EMAIL_FROM: z.string().min(3).optional(),
 
-  // Spam protection ra rate limit (Phase 5)
+  // Spam protection ra rate limit
   TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
   UPSTASH_REDIS_REST_URL: z.string().url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
