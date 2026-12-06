@@ -52,6 +52,21 @@ async function safe<T>(label: string, fallback: T, fn: () => Promise<T>): Promis
 
 export const POSTS_PER_PAGE = 9;
 
+/** Published, ra samay aayeko scheduled post */
+function visiblePosts(extra: Record<string, unknown>[] = []): Record<string, unknown> {
+  return {
+    $and: [
+      {
+        $or: [
+          { status: "published" },
+          { status: "scheduled", scheduledFor: { $lte: new Date() } },
+        ],
+      },
+      ...extra,
+    ],
+  };
+}
+
 // ── Profile ──
 export function getProfile() {
   return safe<PublicProfile>("profile", defaultProfile, async () => {
@@ -179,18 +194,20 @@ export function getPosts(opts: {
   const empty: PostsResult = { posts: [], total: 0, page, pages: 1 };
 
   return safe<PostsResult>("posts", empty, async () => {
-    const filter: Record<string, unknown> = { status: "published" };
-    if (opts.q) filter.$text = { $search: opts.q };
+    const extra: Record<string, unknown>[] = [];
+    if (opts.q) extra.push({ $text: { $search: opts.q } });
     if (opts.category) {
       const cat = await M(Category).findOne({ kind: "blog", slug: opts.category }).lean();
       if (!cat) return empty;
-      filter.category = cat._id;
+      extra.push({ category: cat._id });
     }
     if (opts.tag) {
       const tag = await M(Tag).findOne({ slug: opts.tag }).lean();
       if (!tag) return empty;
-      filter.tags = tag._id;
+      extra.push({ tags: tag._id });
     }
+    const filter = visiblePosts(extra);
+
     const [docs, total] = await Promise.all([
       M(Blog)
         .find(filter)
@@ -215,7 +232,7 @@ export function getPosts(opts: {
 export function getFeaturedPosts(limit = 2) {
   return safe<PublicPost[]>("featured-posts", [], async () => {
     const docs = await M(Blog)
-      .find({ status: "published", featured: true })
+      .find(visiblePosts([{ featured: true }]))
       .sort({ publishedAt: -1 })
       .limit(limit)
       .select("-content -contentText")
@@ -229,7 +246,7 @@ export function getFeaturedPosts(limit = 2) {
 export function getPostBySlug(slug: string) {
   return safe<PublicPost | null>("post", null, async () => {
     const doc = await M(Blog)
-      .findOne({ slug, status: "published" })
+      .findOne(visiblePosts([{ slug }]))
       .populate("category", "name slug")
       .populate("tags", "name slug")
       .lean();
@@ -244,7 +261,7 @@ export function getRelatedPosts(post: PublicPost, limit = 3) {
     if (post.tags.length) or.push({ tags: { $in: post.tags.map((t) => t._id) } });
     if (!or.length) return [];
     const docs = await M(Blog)
-      .find({ status: "published", _id: { $ne: post._id }, $or: or })
+      .find(visiblePosts([{ _id: { $ne: post._id } }, { $or: or }]))
       .sort({ publishedAt: -1 })
       .limit(limit)
       .select("-content -contentText")
@@ -258,7 +275,7 @@ export function getRelatedPosts(post: PublicPost, limit = 3) {
 export function getAllPostSlugs() {
   return safe<string[]>("slugs", [], async () => {
     const docs = plain<{ slug: string }[]>(
-      await M(Blog).find({ status: "published" }).select("slug").lean()
+      await M(Blog).find(visiblePosts()).select("slug").lean()
     );
     return docs.map((d) => d.slug);
   });

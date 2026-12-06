@@ -144,3 +144,30 @@ html {
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
 }
+/* Admin rich-text editor (Tiptap) */
+.tiptap table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+.tiptap th,
+.tiptap td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  min-width: 4rem;
+}
+.tiptap th {
+  background: var(--muted);
+  font-weight: 600;
+}
+.tiptap .selectedCell {
+  background: color-mix(in srgb, var(--primary) 20%, transparent);
+}
+.tiptap img {
+  border-radius: 0.5rem;
+}
+.tiptap img.ProseMirror-selectednode,
+.tiptap div[data-youtube-video].ProseMirror-selectednode {
+  outline: 2px solid var(--primary);
+}

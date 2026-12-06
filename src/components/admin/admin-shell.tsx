@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 
 const nav = [
   { name: "Dashboard", href: "/admin", Icon: LayoutDashboard, ready: true },
-  { name: "Blog", href: "/admin/blog", Icon: FileText, ready: false },
+  { name: "Blog", href: "/admin/blog", Icon: FileText, ready: true },
   { name: "Projects", href: "/admin/projects", Icon: FolderKanban, ready: false },
   { name: "Messages", href: "/admin/messages", Icon: Mail, ready: false },
   { name: "Profile", href: "/admin/profile", Icon: UserRound, ready: false },
