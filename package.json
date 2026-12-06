@@ -6,12 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "admin:create": "node scripts/create-admin.mjs"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
+    "bcryptjs": "^3.0.3",
     "clsx": "^2.1.1",
+    "jose": "^6.3.0",
     "lucide-react": "^1.70.0",
     "mongoose": "^9.13.1",
     "motion": "^14.14.0",

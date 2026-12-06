@@ -1,4 +1,4 @@
-﻿import { Schema, model, models, type InferSchemaType } from "mongoose";
+import { Schema, model, models, type InferSchemaType } from "mongoose";
 
 const schema = new Schema(
   {
@@ -17,6 +17,8 @@ const schema = new Schema(
     failedLoginCount: { type: Number, default: 0 },
     lockUntil: { type: Date },
     lastLoginAt: { type: Date },
+    // Yo bhanda aghi ko session invalid (password reset garda set huncha)
+    sessionsValidAfter: { type: Date },
   },
   { timestamps: true }
 );
