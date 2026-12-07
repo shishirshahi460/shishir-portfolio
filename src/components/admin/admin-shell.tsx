@@ -4,10 +4,12 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Award,
   Briefcase,
   ExternalLink,
   FileText,
   FolderKanban,
+  GraduationCap,
   LayoutDashboard,
   LogOut,
   Mail,
@@ -24,15 +26,17 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { name: "Dashboard", href: "/admin", Icon: LayoutDashboard, ready: true },
-  { name: "Blog", href: "/admin/blog", Icon: FileText, ready: true },
-  { name: "Projects", href: "/admin/projects", Icon: FolderKanban, ready: false },
-  { name: "Messages", href: "/admin/messages", Icon: Mail, ready: false },
-  { name: "Profile", href: "/admin/profile", Icon: UserRound, ready: false },
-  { name: "Skills", href: "/admin/skills", Icon: Sparkles, ready: false },
-  { name: "Experience & Education", href: "/admin/career", Icon: Briefcase, ready: false },
-  { name: "Services", href: "/admin/services", Icon: Wrench, ready: false },
-  { name: "Settings", href: "/admin/settings", Icon: Settings, ready: false },
+  { name: "Dashboard", href: "/admin", Icon: LayoutDashboard },
+  { name: "Blog", href: "/admin/blog", Icon: FileText },
+  { name: "Projects", href: "/admin/projects", Icon: FolderKanban },
+  { name: "Messages", href: "/admin/messages", Icon: Mail },
+  { name: "Profile", href: "/admin/profile", Icon: UserRound },
+  { name: "Skills", href: "/admin/skills", Icon: Sparkles },
+  { name: "Experience", href: "/admin/experience", Icon: Briefcase },
+  { name: "Education", href: "/admin/education", Icon: GraduationCap },
+  { name: "Certifications", href: "/admin/certifications", Icon: Award },
+  { name: "Services", href: "/admin/services", Icon: Wrench },
+  { name: "Settings", href: "/admin/settings", Icon: Settings },
 ];
 
 function SidebarContent({
@@ -54,26 +58,8 @@ function SidebarContent({
       </div>
 
       <nav aria-label="Admin" className="flex-1 space-y-1 overflow-y-auto p-3">
-        {nav.map(({ name, href, Icon, ready }) => {
+        {nav.map(({ name, href, Icon }) => {
           const active = href === "/admin" ? pathname === "/admin" : pathname.startsWith(href);
-          const base = "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium";
-
-          if (!ready) {
-            return (
-              <span
-                key={href}
-                aria-disabled="true"
-                className={cn(base, "cursor-not-allowed text-muted-foreground opacity-60")}
-              >
-                <Icon size={18} />
-                <span className="flex-1">{name}</span>
-                <span className="rounded-full border border-border px-2 py-0.5 text-[0.65rem]">
-                  Soon
-                </span>
-              </span>
-            );
-          }
-
           return (
             <Link
               key={href}
@@ -81,8 +67,7 @@ function SidebarContent({
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                base,
-                "transition-colors",
+                "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
                 active ? "bg-primary/10 text-primary" : "text-body hover:bg-muted"
               )}
             >
@@ -140,12 +125,10 @@ export function AdminShell({
 
   return (
     <div className="lg:grid lg:min-h-svh lg:grid-cols-[17rem_1fr]">
-      {/* Desktop sidebar */}
       <aside className="hidden border-r border-border bg-card lg:sticky lg:top-0 lg:block lg:h-svh">
         <SidebarContent admin={admin} unread={unread} />
       </aside>
 
-      {/* Mobile top bar */}
       <header className="sticky top-0 z-40 flex items-center justify-between border-b border-border bg-background/90 px-4 py-3 backdrop-blur lg:hidden">
         <Brand />
         <button

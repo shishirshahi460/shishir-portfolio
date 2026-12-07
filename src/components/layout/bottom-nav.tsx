@@ -19,7 +19,7 @@ const tabs = [
 const tabClass =
   "relative flex flex-1 flex-col items-center justify-center gap-1 text-[0.68rem] font-medium transition-colors";
 
-export function BottomNav() {
+export function BottomNav({ socials }: { socials?: { label: string; url: string }[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -103,7 +103,7 @@ export function BottomNav() {
               </Link>
             </div>
             <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4">
-              <SocialLinks className="flex-1" />
+              <SocialLinks links={socials} className="flex-1" />
               <ThemeToggle />
             </div>
           </div>

@@ -2,22 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { isActivePath, primaryNav } from "@/lib/nav";
+import { isActivePath, type NavItem } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { buttonClass } from "@/components/ui/button";
 import { Brand } from "./brand";
 import { ThemeToggle } from "./theme-toggle";
 
-export function Navbar() {
+export function Navbar({
+  nav,
+  name,
+  logoUrl,
+}: {
+  nav: NavItem[];
+  name: string;
+  logoUrl?: string;
+}) {
   const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur">
       <div className="mx-auto flex h-14 w-full max-w-[90rem] items-center justify-between px-5 lg:h-16 lg:px-6">
-        <Brand />
+        <Brand name={name} logoUrl={logoUrl} />
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
-          {primaryNav.map((item) => (
+          {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
