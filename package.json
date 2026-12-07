@@ -9,7 +9,10 @@
     "lint": "eslint",
     "admin:create": "node scripts/create-admin.mjs",
     "migrate:sanity": "tsx scripts/migrate-sanity.ts",
-    "seed:defaults": "tsx scripts/seed-defaults.ts"
+    "seed:defaults": "tsx scripts/seed-defaults.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "backup:db": "tsx scripts/backup-db.ts"
   },
   "dependencies": {
     "@tiptap/extension-highlight": "^3.35.1",
