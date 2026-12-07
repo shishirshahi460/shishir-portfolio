@@ -1,4 +1,4 @@
-﻿import { Schema, model, models, type InferSchemaType } from "mongoose";
+import { Schema, model, models, type InferSchemaType } from "mongoose";
 import { slugField, imageSchema } from "./_shared";
 
 const schema = new Schema(
@@ -23,6 +23,8 @@ const schema = new Schema(
     publishedAt: { type: Date },
     scheduledFor: { type: Date },
     featured: { type: Boolean, default: false },
+    // Purano slug haru (slug badalda purano URL redirect garna)
+    slugHistory: [{ type: String, trim: true, lowercase: true, maxlength: 120 }],
     readingTime: { type: Number, default: 1, min: 1 },
     seo: {
       title: { type: String, trim: true, maxlength: 70 },

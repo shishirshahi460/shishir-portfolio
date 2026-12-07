@@ -26,6 +26,7 @@ const field = (formData: FormData, key: string) => String(formData.get(key) ?? "
 function refresh(...slugs: string[]) {
   revalidatePath("/");
   revalidatePath("/blogs");
+  revalidatePath("/sitemap.xml");
   for (const slug of slugs) if (slug) revalidatePath(`/blogs/${slug}`);
   revalidatePath("/admin/blog");
 }
@@ -177,6 +178,10 @@ export async function saveBlogPost(
   try {
     if (existing) {
       const oldSlug = String(existing.get("slug") ?? "");
+      if (oldSlug && oldSlug !== slug) {
+        const history = ((existing.get("slugHistory") as string[] | undefined) ?? []).filter((s) => s !== slug);
+        existing.set("slugHistory", [...new Set([...history, oldSlug])]);
+      }
       existing.set(payload);
       existing.markModified("content");
       await existing.save();

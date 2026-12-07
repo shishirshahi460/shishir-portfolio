@@ -280,3 +280,15 @@ export function getAllPostSlugs() {
     return docs.map((d) => d.slug);
   });
 }
+/** Purano slug bata post ko abako slug khojne (redirect ko lagi) */
+export function getPostRedirectSlug(slug: string) {
+  return safe<string | null>("post-redirect", null, async () => {
+    const doc = plain<{ slug?: string } | null>(
+      await M(Blog)
+        .findOne(visiblePosts([{ slugHistory: slug }]))
+        .select("slug")
+        .lean()
+    );
+    return doc?.slug ?? null;
+  });
+}

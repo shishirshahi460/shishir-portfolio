@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Container, Section, SectionHeading } from "@/components/ui/section";
 import { BlogCard } from "@/components/website/blog-card";
 import { RichContent } from "@/components/website/rich-content";
 import { siteConfig } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
-import { getAllPostSlugs, getPostBySlug, getRelatedPosts } from "@/services/content";
+import {
+  getAllPostSlugs,
+  getPostBySlug,
+  getPostRedirectSlug,
+  getRelatedPosts,
+} from "@/services/content";
 
 export const revalidate = 300;
 
@@ -51,7 +56,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) notFound();
+  if (!post) {
+    const current = await getPostRedirectSlug(slug);
+    if (current && current !== slug) permanentRedirect(`/blogs/${current}`);
+    notFound();
+  }
 
   const related = await getRelatedPosts(post, 3);
   const url = `${siteConfig.url}/blogs/${post.slug}`;
