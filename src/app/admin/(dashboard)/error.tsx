@@ -20,6 +20,9 @@ export default function DashboardError({
       <p className="mt-2 text-sm text-muted-foreground">
         Check the database connection and try again.
       </p>
+      {error.digest && (
+        <p className="mt-3 text-xs text-muted-foreground">Error code: {error.digest}</p>
+      )}
       <button type="button" onClick={reset} className={buttonClass("primary", "mt-6")}>
         Try again
       </button>
