@@ -30,7 +30,7 @@ export function Footer({
 
   return (
     <footer className="hidden border-t border-border lg:block">
-      <div className="mx-auto w-full max-w-[90rem] px-6 py-14">
+      <div className="mx-auto w-full max-w-[90rem] px-5 py-14 sm:px-8 lg:px-12">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <Brand name={name} logoUrl={logoUrl} />

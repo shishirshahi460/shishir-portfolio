@@ -191,3 +191,14 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+/* Black-and-white identity */
+:root {
+  --primary: #0b0e13;
+  --primary-foreground: #ffffff;
+  --ring: #0b0e13;
+}
+.dark {
+  --primary: #ffffff;
+  --primary-foreground: #0b0e13;
+  --ring: #ffffff;
+}

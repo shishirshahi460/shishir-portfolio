@@ -232,7 +232,7 @@ export function PostForm({
           {cover.url ? (
             <div className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cover.url} alt={cover.alt} className="aspect-video w-full rounded-md border border-border object-cover" />
+              <img src={cover.url} alt={cover.alt} className="aspect-video w-full rounded-md border border-border bg-muted object-contain" />
               <button
                 type="button"
                 aria-label="Remove cover image"

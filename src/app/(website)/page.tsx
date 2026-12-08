@@ -1,98 +1,111 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import heroPhoto from "@/assets/shishir.jpg";
-import { SocialLinks } from "@/components/layout/social-links";
-import { ButtonLink, buttonClass } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { Chip, Container, Section, SectionHeading } from "@/components/ui/section";
+import { Container, Section, SectionHeading } from "@/components/ui/section";
 import { BlogCard } from "@/components/website/blog-card";
+import { ProfilePhoto } from "@/components/website/profile-photo";
 import { ProjectCard } from "@/components/website/project-card";
-import { skillCategoryLabels, skillCategoryOrder } from "@/data/defaults";
-import {
-  getFeaturedProjects,
-  getPosts,
-  getProfile,
-  getSkills,
-} from "@/services/content";
+import { getFeaturedProjects, getPosts, getProfile } from "@/services/content";
 
 export const revalidate = 300;
 
+const paths = [
+  {
+    label: "Software Engineer",
+    text: "I design and build web and mobile products with clean code, solid performance and a clear user experience.",
+    href: "/projects",
+    cta: "Selected work",
+  },
+  {
+    label: "Fashion Model",
+    text: "I work as a fashion model, exploring style, expression and visual storytelling in front of the camera.",
+    href: "/gallery",
+    cta: "Modeling portfolio",
+  },
+];
+
 export default async function HomePage() {
-  const [profile, skills, projects, blog] = await Promise.all([
+  const [profile, projects, blog] = await Promise.all([
     getProfile(),
-    getSkills(),
     getFeaturedProjects(3),
     getPosts({ limit: 3 }),
   ]);
 
   const [first, ...rest] = profile.fullName.split(" ");
-  const grouped = skillCategoryOrder
-    .map((category) => ({
-      category,
-      items: skills.filter((skill) => skill.category === category),
-    }))
-    .filter((group) => group.items.length > 0);
 
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-border">
-        <Container className="grid items-center gap-10 py-12 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2 lg:gap-16 lg:py-20">
+      <section>
+        <Container className="grid items-center gap-12 py-14 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1fr_auto] lg:gap-24 lg:py-20">
           <Reveal className="flex justify-center lg:order-2">
-            <Image
-              src={profile.avatar?.url ?? heroPhoto}
-              alt={profile.fullName}
-              width={900}
-              height={1125}
-              priority
-              sizes="(min-width: 1024px) 40vw, 14rem"
-              className="h-56 w-56 rounded-full border-4 border-border object-cover object-[50%_20%] sm:h-64 sm:w-64 lg:aspect-[4/5] lg:h-auto lg:w-full lg:max-w-md lg:rounded-2xl"
-            />
+            <ProfilePhoto src={profile.avatar?.url} alt={profile.fullName} priority />
           </Reveal>
 
-          <div className="text-center lg:order-1 lg:text-left">
-            <Reveal>
-              <h1 className="leading-none">
-                <span className="block text-[clamp(2.25rem,6vw,5rem)] font-light uppercase tracking-wide">
-                  {first}
-                </span>
-                <span className="block text-[clamp(3rem,9vw,7rem)] font-extrabold uppercase tracking-tight">
-                  {rest.join(" ")}
-                </span>
-              </h1>
-              <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-body sm:text-sm sm:tracking-[0.3em]">
-                {profile.title}
-              </p>
-            </Reveal>
+          <Reveal className="text-center lg:order-1 lg:text-left">
+            <h1 className="leading-none">
+              <span className="block text-[clamp(2.25rem,5.5vw,5rem)] font-light uppercase tracking-wide">
+                {first}
+              </span>
+              <span className="block text-[clamp(3rem,8.5vw,7.5rem)] font-semibold uppercase tracking-tight">
+                {rest.join(" ")}
+              </span>
+            </h1>
 
-            <Reveal delay={0.1}>
-              <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed md:text-lg lg:mx-0">
-                {profile.shortBio}
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-                <ButtonLink href="/hireme">Hire me</ButtonLink>
-                <ButtonLink href="/projects" variant="outline">
-                  View projects
-                </ButtonLink>
-                <a href="/cv" className={buttonClass("outline")}>
-                  Download CV
-                </a>
-              </div>
-              <SocialLinks links={profile.socials} className="mt-8 justify-center lg:justify-start" />
-            </Reveal>
-          </div>
+            <p className="mt-6 text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground sm:text-sm">
+              {profile.title}
+            </p>
+
+            <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed md:text-lg lg:mx-0">
+              {profile.shortBio}
+            </p>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <ButtonLink href="/projects">View projects</ButtonLink>
+              <ButtonLink href="/hireme" variant="outline">
+                Work with me
+              </ButtonLink>
+              <a
+                href="/cv"
+                className="px-3 py-2 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              >
+                Download CV
+              </a>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
-      {/* Featured projects */}
+      {/* Two paths */}
+      <Section tone="card">
+        <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-2">
+          {paths.map((item, index) => (
+            <Reveal key={item.label} delay={index * 0.1} className="bg-background p-8 lg:p-14">
+              <p className="text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground">
+                0{index + 1}
+              </p>
+              <h2 className="mt-5 text-2xl font-semibold tracking-tight lg:text-3xl">{item.label}</h2>
+              <p className="mt-4 max-w-md leading-relaxed">{item.text}</p>
+              <Link
+                href={item.href}
+                className="mt-8 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+              >
+                {item.cta} <ArrowRight size={16} />
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
+      {/* Selected work (featured project bhaye matra) */}
       {projects.length > 0 && (
         <Section>
           <SectionHeading
             eyebrow="Work"
-            title="Featured projects"
+            title="Selected work"
             action={
-              <Link href="/projects" className="inline-flex items-center gap-2 text-sm font-medium text-body hover:text-primary">
+              <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
                 All projects <ArrowRight size={16} />
               </Link>
             }
@@ -105,41 +118,14 @@ export default async function HomePage() {
         </Section>
       )}
 
-      {/* Skills */}
-      <Section tone="card">
-        <SectionHeading
-          eyebrow="What I do"
-          title="Skills overview"
-          action={
-            <Link href="/skills" className="inline-flex items-center gap-2 text-sm font-medium text-body hover:text-primary">
-              All skills <ArrowRight size={16} />
-            </Link>
-          }
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {grouped.map(({ category, items }) => (
-            <div key={category} className="rounded-xl border border-border bg-background p-6">
-              <h3 className="text-base font-semibold">{skillCategoryLabels[category]}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {items.map((skill) => (
-                  <li key={skill.name}>
-                    <Chip>{skill.name}</Chip>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Recent posts */}
+      {/* Journal */}
       {blog.posts.length > 0 && (
-        <Section>
+        <Section className={projects.length > 0 ? "border-t border-border" : undefined}>
           <SectionHeading
-            eyebrow="From the blog"
-            title="Recent posts"
+            eyebrow="Journal"
+            title="Recent writing"
             action={
-              <Link href="/blogs" className="inline-flex items-center gap-2 text-sm font-medium text-body hover:text-primary">
+              <Link href="/blogs" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
                 All posts <ArrowRight size={16} />
               </Link>
             }
@@ -151,20 +137,6 @@ export default async function HomePage() {
           </div>
         </Section>
       )}
-
-      {/* CTA */}
-      <Section tone="card">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold md:text-4xl">Let&apos;s work together</h2>
-          <p className="mx-auto mt-4 max-w-lg text-muted-foreground">{profile.availability}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/hireme">Hire me</ButtonLink>
-            <ButtonLink href="/contact" variant="outline">
-              Contact
-            </ButtonLink>
-          </div>
-        </div>
-      </Section>
     </>
   );
 }

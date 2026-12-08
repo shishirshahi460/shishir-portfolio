@@ -4,21 +4,21 @@ import type { PublicProject } from "@/types/content";
 
 export function ProjectCard({ project }: { project: PublicProject }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary">
+    <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/40">
       {project.coverImage?.url && (
-        <div className="relative aspect-video">
+        <div className="relative aspect-video w-full bg-muted">
           <Image
             src={project.coverImage.url}
             alt={project.coverImage.alt || project.title}
             fill
-            sizes="(min-width: 1024px) 33vw, 100vw"
-            className="object-cover"
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-contain"
           />
         </div>
       )}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-6">
         {project.category && (
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
             {project.category.name}
           </p>
         )}
@@ -38,22 +38,12 @@ export function ProjectCard({ project }: { project: PublicProject }) {
         {(project.githubUrl || project.liveUrl) && (
           <div className="mt-5 flex gap-5 text-sm font-medium">
             {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
+              <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
                 Source code
               </a>
             )}
             {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline"
-              >
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
                 Live demo
               </a>
             )}

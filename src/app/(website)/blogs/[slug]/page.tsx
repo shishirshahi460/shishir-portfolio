@@ -93,47 +93,49 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       <article>
-        <Container className="max-w-3xl py-12 lg:py-16">
-          <Link href="/blogs" className="text-sm font-medium text-primary hover:underline">
+        <Container className="max-w-3xl py-12 lg:py-20">
+          <Link href="/blogs" className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
             ← Back to Blogs
           </Link>
 
           {post.category && (
-            <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-primary">
+            <p className="mt-8 text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground">
               {post.category.name}
             </p>
           )}
-          <h1 className="mt-3 text-3xl font-bold leading-tight tracking-tight md:text-5xl">
+          <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
             {post.title}
           </h1>
-          <p className="mt-4 text-sm text-muted-foreground">
+          <p className="mt-5 text-sm text-muted-foreground">
             By {siteConfig.name} · {formatDate(post.publishedAt)} · {post.readingTime} min read
           </p>
 
           {post.coverImage?.url && (
-            <div className="relative mt-8 aspect-video overflow-hidden rounded-xl">
+            // Asal aspect ratio ma, crop hudaina
+            <div className="mt-10 overflow-hidden rounded-xl border border-border bg-muted">
               <Image
                 src={post.coverImage.url}
                 alt={post.coverImage.alt || post.title}
-                fill
+                width={0}
+                height={0}
                 priority
                 sizes="(min-width: 768px) 48rem, 100vw"
-                className="object-cover"
+                style={{ width: "100%", height: "auto" }}
               />
             </div>
           )}
 
-          <div className="mt-10">
+          <div className="mt-12">
             <RichContent content={post.content} />
           </div>
 
           {post.tags.length > 0 && (
-            <ul className="mt-10 flex flex-wrap gap-2">
+            <ul className="mt-12 flex flex-wrap gap-2">
               {post.tags.map((tag) => (
                 <li key={tag._id}>
                   <Link
                     href={`/blogs?tag=${tag.slug}`}
-                    className="inline-flex rounded-full border border-border px-3 py-1 text-xs text-body transition-colors hover:border-primary hover:text-primary"
+                    className="inline-flex rounded-full border border-border px-3 py-1 text-xs text-body transition-colors hover:border-foreground hover:text-foreground"
                   >
                     #{tag.name}
                   </Link>
@@ -142,9 +144,9 @@ export default async function BlogPostPage({ params }: Props) {
             </ul>
           )}
 
-          <div className="mt-10 border-t border-border pt-6">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              Share this post
+          <div className="mt-12 border-t border-border pt-6">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-muted-foreground">
+              Share
             </p>
             <ul className="flex flex-wrap gap-3">
               {share.map((item) => (
@@ -153,7 +155,7 @@ export default async function BlogPostPage({ params }: Props) {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex rounded-full border border-border px-4 py-2 text-sm text-body transition-colors hover:border-primary hover:text-primary"
+                    className="inline-flex rounded-full border border-border px-4 py-2 text-sm text-body transition-colors hover:border-foreground hover:text-foreground"
                   >
                     {item.name}
                   </a>
